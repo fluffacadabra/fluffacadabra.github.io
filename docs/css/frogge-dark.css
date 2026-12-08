@@ -175,7 +175,7 @@ p.itemlistcaption {border: 1px solid #414141;font-weight: bold;padding: 2px;padd
 
 img.nocango {background: transparent;}
 a.nocango {background: transparent; height: 50px; width: 50px; border-width: 0; display: block;}
-a.nocango:hover {background: url(./img/nogo.gif) top left no-repeat; cursor: default;}
+a.nocango:hover {background: url(../img/nogo.gif) top left no-repeat; cursor: default;}
 
 .abilitymenu { border: 0px; border-collapse: collapse; }
 .abilitymenu tr { padding: 2px; padding-left: 5px; background-color: #333333; }
@@ -200,7 +200,7 @@ td.c1 {text-align: left;}
 	img.nocango 		{ background: transparent;}
 	a.nocango 		{ background: #transparent; height: 50px; width: 50px; border-width: 0; display: block;}
 	.framemapbg .maptable[data-mapsize="7"] a.nocango:after { width: 35px; height: 35px; }
-	a.nocango:hover 	{ background: url(./img/nogo.gif) top left no-repeat; cursor: default;}
+	a.nocango:hover 	{ background: url(../img/nogo.gif) top left no-repeat; cursor: default;}
 	.abilitymenu 		{ border:0px; border-collapse: collapse; }
 	.abilitymenu tr 	{ padding: 2px; padding-left: 5px; background-color: #ECE9E6; }
 	.abilitymenu td 	{ text-align: right; padding: 2px; padding-left: 5px; border: 1px solid #D6CBC2; background: #282828;}

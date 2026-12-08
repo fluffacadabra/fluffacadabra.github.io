@@ -3,503 +3,807 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guitar Catalogue - Your Personal Guitar Collection Manager</title>
+    <title>My Guitars – the catalog for your guitars and their setup</title>
+    <meta name="description" content="My Guitars keeps the photos, strings, tunings, and details of every guitar you own on your phone. For iPhone and Android.">
+    <meta name="theme-color" content="#272B2F">
+    <link rel="icon" href="img/icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="img/icon.png">
     <style>
-        /* Color Palette from specs */
+        /* The ColorMap of specs/style.md, and three of its suggested future colors */
         :root {
             --background-dark: #272B2F;
             --background-medium: #373A3D;
             --background-light: #505357;
             --background-blue-highlight: #0069CC;
             --font-medium: #C4C7CA;
+            --font-light: #FFFFFF;
+            --border-dark: #1E2124;
+            --border-medium: #3A3D41;
+            --border-light: #6B6E72;
+            --glow: rgba(0, 105, 204, 0.45);
+            color-scheme: dark;
         }
-        
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            margin: 0;
             background-color: var(--background-dark);
             color: var(--font-medium);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 17px;
             line-height: 1.6;
+            -webkit-text-size-adjust: 100%;
         }
-        
+
+        h1, h2, h3 {
+            margin: 0;
+            color: var(--font-light);
+            line-height: 1.15;
+        }
+
+        p {
+            margin: 0 0 16px;
+        }
+
+        a {
+            color: var(--font-light);
+            text-decoration-color: var(--border-light);
+            text-underline-offset: 3px;
+        }
+
+        a:hover {
+            text-decoration-color: var(--font-light);
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--font-light);
+            outline-offset: 3px;
+        }
+
         .container {
-            max-width: 1200px;
+            max-width: 1120px;
             margin: 0 auto;
             padding: 0 20px;
         }
-        
-        /* Splash Header */
-        .splash-section {
-            text-align: center;
-            padding: 60px 20px;
-            background: linear-gradient(135deg, var(--background-dark) 0%, var(--background-medium) 100%);
-        }
-        
-        .splash-image {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-        }
-        
-        .logo {
-            margin-top: 30px;
-        }
-        
-        .logo h1 {
-            font-size: 3rem;
-            color: #fff;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-        
-        .tagline {
-            font-size: 1.2rem;
+
+        /* Small uppercase labels with a blue bar, like the app's section titles */
+        .eyebrow {
+            margin: 0 0 12px;
             color: var(--font-medium);
-            margin-top: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
         }
-        
-        /* Content Sections */
-        .section {
-            padding: 60px 20px;
+
+        .eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 24px;
+            height: 3px;
+            margin-right: 10px;
+            border-radius: 2px;
+            background-color: var(--background-blue-highlight);
+            vertical-align: middle;
+        }
+
+        .chip {
+            display: inline-block;
+            padding: 2px 10px;
+            border: 1px solid var(--border-light);
+            border-radius: 999px;
+            color: var(--font-light);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.6;
+            text-transform: uppercase;
+            vertical-align: 2px;
+            white-space: nowrap;
+        }
+
+        .chip-premium {
+            border-color: var(--background-blue-highlight);
+            background-color: var(--background-blue-highlight);
+        }
+
+        /* Buttons: pills with the blue glow of the app's PREV and NEXT */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 26px;
+            border: 2px solid var(--background-blue-highlight);
+            border-radius: 999px;
+            color: var(--font-light);
+            font-weight: 600;
+            text-decoration: none;
+            transition: box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .button-primary {
+            background-color: var(--background-blue-highlight);
+        }
+
+        .button-primary:hover {
+            box-shadow: 0 0 24px var(--glow);
+        }
+
+        .button-secondary {
+            background-color: rgba(39, 43, 47, 0.6);
+            box-shadow: 0 0 18px rgba(0, 105, 204, 0.35);
+        }
+
+        .button-secondary:hover {
             background-color: var(--background-medium);
         }
-        
-        .section:nth-child(even) {
-            background-color: var(--background-dark);
-        }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-        
-        .section-title {
-            font-size: 2rem;
-            color: #fff;
-            border-bottom: 3px solid var(--background-blue-highlight);
-            padding-bottom: 15px;
-            display: inline-block;
-        }
-        
-        .section-subtitle {
-            color: var(--font-medium);
-            margin-top: 10px;
-        }
-        
-        /* About Section */
-        .about-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        
-        /* Reviews Section */
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        
-        .review-card {
-            background-color: var(--background-light);
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        
-        .review-stars {
-            color: #FFD700;
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
-        
-        .review-text {
-            color: var(--font-medium);
-            font-size: 1.05rem;
-            font-style: italic;
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
-        
-        .review-author {
-            color: var(--font-medium);
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-        
-        .about-text {
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-        }
-        
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-        
-        .feature-card {
-            background-color: var(--background-light);
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        
-        .feature-icon {
-            font-size: 2.5rem;
-            color: var(--background-blue-highlight);
-            margin-bottom: 15px;
-        }
-        
-        .feature-title {
-            font-size: 1.2rem;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-        
-        .feature-description {
-            color: var(--font-medium);
-            font-size: 0.95rem;
-        }
-        
-        /* FAQ Section */
-        .faq-list {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .faq-item {
-            background-color: var(--background-light);
-            margin-bottom: 20px;
-            border-radius: 8px;
+
+        /* Hero */
+        .hero {
+            position: relative;
             overflow: hidden;
         }
-        
-        .faq-question {
-            padding: 20px;
-            background-color: var(--background-medium);
-            cursor: pointer;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #fff;
+
+        .hero-art {
+            position: absolute;
+            inset: 0;
+            background: url("img/banner.jpg") 20% 40% / cover no-repeat;
+        }
+
+        .hero-art::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(39, 43, 47, 0) 25%, rgba(39, 43, 47, 0.8) 48%, rgba(39, 43, 47, 0.94) 68%),
+                linear-gradient(180deg, rgba(39, 43, 47, 0) 70%, var(--background-dark) 100%);
+        }
+
+        .hero-content {
+            position: relative;
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: center;
+            min-height: min(88vh, 760px);
+            padding-top: 72px;
+            padding-bottom: 72px;
         }
-        
-        .faq-question:hover {
-            background-color: var(--background-light);
+
+        .hero-text {
+            width: min(100%, 500px);
         }
-        
-        .faq-answer {
-            padding: 0 20px 20px;
-            color: var(--font-medium);
-            display: none;
-        }
-        
-        .faq-item.active .faq-answer {
+
+        .app-icon {
             display: block;
+            width: 84px;
+            height: 84px;
+            margin-bottom: 22px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
-        
-        /* Download Section */
-        .download-grid {
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            letter-spacing: -0.01em;
+        }
+
+        .tagline {
+            margin: 10px 0 18px;
+            color: var(--font-light);
+            font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+            line-height: 1.35;
+        }
+
+        .lead {
+            margin-bottom: 28px;
+        }
+
+        .availability {
+            margin: 22px 0 0;
+            font-size: 0.95rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: 96px 0;
+        }
+
+        .section-alt {
+            background-color: var(--background-medium);
+        }
+
+        .section-head {
+            max-width: 680px;
+            margin: 0 auto 64px;
+            text-align: center;
+        }
+
+        .section-head h2 {
+            margin-bottom: 16px;
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+        }
+
+        .section-head p {
+            margin: 0;
+        }
+
+        /* A screen with its text beside it */
+        .feature {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 900px;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 72px;
+        }
+
+        .feature + .feature {
+            margin-top: 112px;
+        }
+
+        .feature-reverse {
+            grid-template-columns: auto minmax(0, 1fr);
+        }
+
+        .feature-reverse .feature-text {
+            order: 2;
+        }
+
+        .feature-text {
+            max-width: 540px;
+        }
+
+        .feature-text h3 {
+            margin-bottom: 16px;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        /* Screenshots in a phone frame with the blue glow of the app's selected card */
+        .phone {
+            width: 290px;
+            margin: 0;
+        }
+
+        .phone-frame {
+            padding: 9px;
+            border: 1px solid var(--border-medium);
+            border-radius: 48px;
+            background-color: var(--border-dark);
+            box-shadow: 0 0 0 2px rgba(0, 105, 204, 0.55), 0 0 36px var(--glow), 0 30px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .phone-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 39px;
+        }
+
+        .phone figcaption {
+            margin-top: 18px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .checks {
+            margin: 20px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .checks li {
+            position: relative;
+            margin: 10px 0;
+            padding-left: 32px;
+        }
+
+        .checks li::before {
+            content: "";
+            position: absolute;
+            top: 0.3em;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--background-blue-highlight) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6.2l2.2 2.2 4.3-4.6' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+        }
+
+        .callout {
+            max-width: 820px;
+            margin: 112px auto 0;
+            padding: 32px 36px;
+            border: 1px solid var(--border-medium);
+            border-radius: 20px;
+            background-color: var(--background-medium);
+        }
+
+        .callout h3 {
+            margin-bottom: 10px;
+            font-size: 1.35rem;
+        }
+
+        .callout p {
+            margin: 0;
+        }
+
+        /* Latest stats: a small note under the questions */
+        .section-compact {
+            padding: 64px 0;
+        }
+
+        .callout.stats {
+            margin-top: 0;
+        }
+
+        .stats .meter {
+            margin: 18px 0 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--border-medium);
+            border-radius: 10px;
+            background-color: var(--background-dark);
+            color: var(--font-light);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.85rem;
+            overflow-wrap: anywhere;
+        }
+
+        .meter code {
+            font: inherit;
+        }
+
+        .stats .stats-date {
+            font-size: 0.9rem;
+        }
+
+        /* Import and export */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            padding: 32px;
+            border: 1px solid var(--border-medium);
+            border-radius: 20px;
+            background-color: var(--background-dark);
+        }
+
+        .card-premium {
+            border: 2px solid var(--background-blue-highlight);
+            box-shadow: 0 0 36px rgba(0, 105, 204, 0.3);
+        }
+
+        .card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .card-head svg {
+            flex: none;
+            color: var(--font-light);
+        }
+
+        .file-name {
+            color: var(--font-light);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .card-note {
+            margin: 18px 0 0;
+            font-size: 0.95rem;
+        }
+
+        .section-foot {
+            max-width: 760px;
+            margin: 48px auto 0;
+            text-align: center;
+        }
+
+        /* Free and premium */
+        .plans {
+            max-width: 880px;
             margin: 0 auto;
         }
-        
-        .download-card {
-            background-color: var(--background-light);
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
+
+        .plan {
+            background-color: var(--background-medium);
         }
-        
-        .download-platform {
-            font-size: 1.3rem;
-            color: #fff;
-            margin-bottom: 10px;
+
+        .plan h3 {
+            font-size: 1.6rem;
         }
-        
-        .download-icon {
-            font-size: 3rem;
-            color: var(--background-blue-highlight);
-            margin-bottom: 15px;
+
+        .plan-line {
+            margin: 6px 0 0;
+            color: var(--font-light);
         }
-        
-        .download-button {
-            display: inline-block;
-            background-color: var(--background-blue-highlight);
-            color: #fff;
-            padding: 12px 24px;
-            border-radius: 6px;
-            text-decoration: none;
+
+        /* Questions */
+        .faq {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .faq details {
+            margin-bottom: 12px;
+            border: 1px solid var(--border-medium);
+            border-radius: 14px;
+            background-color: var(--background-dark);
+        }
+
+        .faq summary {
+            position: relative;
+            padding: 18px 56px 18px 22px;
+            color: var(--font-light);
             font-weight: 600;
-            margin-top: 15px;
-            transition: background-color 0.3s;
+            list-style: none;
+            cursor: pointer;
         }
-        
-        .download-button:hover {
-            background-color: #005ba3;
+
+        .faq summary::-webkit-details-marker {
+            display: none;
         }
-        
+
+        .faq summary::after {
+            content: "+";
+            position: absolute;
+            top: 50%;
+            right: 22px;
+            color: var(--font-medium);
+            font-size: 1.5rem;
+            font-weight: 400;
+            transform: translateY(-50%);
+        }
+
+        .faq details[open] summary::after {
+            content: "\2212";
+        }
+
+        .faq details p {
+            margin: 0;
+            padding: 0 22px 20px;
+        }
+
         /* Footer */
         .footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--border-medium);
+            font-size: 0.92rem;
             text-align: center;
-            padding: 40px 20px;
-            background-color: var(--background-medium);
-            border-top: 1px solid var(--background-light);
         }
-        
-        .footer-text {
-            color: var(--font-medium);
+
+        .footer p {
+            margin: 0 0 8px;
         }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .logo h1 {
-                font-size: 2rem;
-            }
-            
-            .tagline {
-                font-size: 1rem;
-            }
-            
-            .feature-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .download-grid {
-                grid-template-columns: 1fr;
+
+        .footer-name {
+            color: var(--font-light);
+            font-weight: 600;
+        }
+
+        /* Narrow desktops: the guitar moves left, out from under the text */
+        @media (max-width: 1100px) {
+            .hero-art {
+                background-position: 40% 40%;
             }
         }
-        
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .section, .feature-card, .faq-item, .download-card, .review-card {
-            animation: fadeIn 0.6s ease-out;
+
+        /* Phones and small tablets */
+        @media (max-width: 860px) {
+            .hero-art {
+                position: relative;
+                inset: auto;
+                aspect-ratio: 5 / 3;
+                background-position: 30% center;
+            }
+
+            .hero-art::after {
+                background: linear-gradient(180deg, rgba(39, 43, 47, 0) 55%, var(--background-dark) 100%);
+            }
+
+            .hero-content {
+                display: block;
+                min-height: 0;
+                margin-top: -36px;
+                padding-top: 0;
+                padding-bottom: 64px;
+            }
+
+            .hero-text {
+                width: auto;
+            }
+
+            .section {
+                padding: 72px 0;
+            }
+
+            .section-head {
+                margin-bottom: 48px;
+            }
+
+            .feature,
+            .feature-reverse {
+                grid-template-columns: minmax(0, 1fr);
+                justify-items: center;
+                gap: 40px;
+            }
+
+            .feature + .feature {
+                margin-top: 88px;
+            }
+
+            .feature-reverse .feature-text {
+                order: 0;
+            }
+
+            .phone {
+                width: min(270px, 72vw);
+            }
+
+            .callout {
+                margin-top: 88px;
+                padding: 26px 24px;
+            }
+
+            .cards {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .card {
+                padding: 26px 22px;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Splash Section -->
-    <section class="splash-section">
-        <div class="container">
-            <div class="logo">
-                <h1>Guitar Catalogue</h1>
-            </div>
-            <img src="img/splash.png" alt="Guitar Catalogue" class="splash-image">
-            <p class="tagline">Organize your passion, one string at a time.</p>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">About Guitar Catalogue</h2>
-                <p class="section-subtitle">Your personal guitar collection manager</p>
-            </div>
-            <div class="about-content">
-                <p class="about-text">
-                    Guitar Catalogue is a mobile application designed for guitar enthusiasts to manage their personal collection of guitars. 
-                    Whether you own one cherished instrument or a hundred prized pieces, Guitar Catalogue helps you organize, track, and appreciate your guitars like never before.
+    <header class="hero">
+        <div class="hero-art"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <img src="img/icon.png" alt="" class="app-icon" width="84" height="84">
+                <h1>My Guitars</h1>
+                <p class="tagline">The catalog for your guitars and their setup.</p>
+                <p class="lead">
+                    Forgot which strings are on your guitar, and now restringing turns into a whole new setup?
+                    Want to grab a guitar for band practice, but can't remember which one has the right tuning?
+                    My Guitars keeps the photos, strings, tunings, and details of every guitar you own at hand.
                 </p>
-                <p class="about-text">
-                    Built with a powerful C++ engine and a beautiful Flutter interface, Guitar Catalogue offers offline-first storage with SQLite, 
-                    ensuring your data is always available, even without an internet connection.
-                </p>
-            </div>
-            
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🎸</div>
-                    <h3 class="feature-title">Comprehensive Database</h3>
-                    <p class="feature-description">Store detailed information about each guitar including brand, model, serial number, specifications, and more.</p>
+                <div class="actions">
+                    <a href="#tour" class="button button-primary">See what it does</a>
+                    <!--<a href="https://github.com/fluffacadabra/myguitars" class="button button-secondary">Source on GitHub</a>-->
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📸</div>
-                    <h3 class="feature-title">High-Quality Images</h3>
-                    <p class="feature-description">Attach photos of your guitars with automatic thumbnail generation for fast browsing.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎵</div>
-                    <h3 class="feature-title">Tuning Management</h3>
-                    <p class="feature-description">Track your tunings, create custom tunings, and easily switch between different configurations.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💎</div>
-                    <h3 class="feature-title">String Tracking</h3>
-                    <p class="feature-description">Monitor your string sets, gauge information, and installation dates to keep your guitars in top condition.</p>
-                </div>
+                <p class="availability">For iPhone and Android, free, with an optional premium purchase. Coming to the App Store and Google Play.</p>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!-- Reviews Section -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">What Users Will Probably Be Saying</h2>
-                <p class="section-subtitle">Enjoy these placeholders while we are flibbertigibbeting</p>
-            </div>
-            <div class="reviews-grid">
-                <div class="review-card">
-                    <div class="review-stars">★★★★★</div>
-                    <p class="review-text">"I can't wait for the finished product. It's gonna change my life!"</p>
-                    <p class="review-author">- Guitar Enthusiast</p>
+    <main>
+        <section id="tour" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">A look inside</p>
+                    <h2>What My Guitars does</h2>
+                    <p>Three screens do most of the work. The screenshots are from an iPhone in demo mode, so the names and brands are made up.</p>
                 </div>
-                <div class="review-card">
-                    <div class="review-stars">★★★★★</div>
-                    <p class="review-text">"I have told my husband about it and he LOVES it!"</p>
-                    <p class="review-author">- Happy Alpha Male</p>
-                </div>
-                <div class="review-card">
-                    <div class="review-stars">★★★★★</div>
-                    <p class="review-text">"Finally, a way to organize my collection that actually makes sense."</p>
-                    <p class="review-author">- Professional Suno Enjoyer</p>
-                </div>
-                <div class="review-card">
-                    <div class="review-stars">★★★★★</div>
-                    <p class="review-text">"This app is exactly what I've been looking for. The tuning management is a game-changer."</p>
-                    <p class="review-author">- Session Triangle Player</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- FAQ Section -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Frequently Asked Questions</h2>
-                <p class="section-subtitle">Everything you need to know</p>
-            </div>
-            <div class="faq-list">
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Is Guitar Catalogue free to use?</span>
-                        <span>+</span>
+                <div class="feature">
+                    <div class="feature-text">
+                        <p class="eyebrow">Your guitars</p>
+                        <h3>Every guitar at a glance</h3>
+                        <p>Your guitars line up in a carousel, each on a card with its own photo. Swipe through them, or search by name, brand, model, or serial number.</p>
+                        <ul class="checks">
+                            <li>Add a guitar step by step: its type, brand and model, a name, and a photo, one question at a time.</li>
+                            <li>Put your guitars in your own order.</li>
+                            <li>Sold one, or lent it out? Take it out of your collection instead of deleting it, and <em>Show all</em> still finds it.</li>
+                            <li>Statistics count your guitars and add up what you paid for them.</li>
+                        </ul>
                     </div>
-                    <div class="faq-answer">
-                        <p>Yes! Guitar Catalogue is completely free to use. It will require a substantial service fee and optional donations. You can pay conveniently with ad revenue, but it will require you staring at ad videos with eye tracking for 45 seconds every 5 minutes. We built this app for guitar lovers, by guitar lovers.</p>
-                    </div>
+                    <figure class="phone">
+                        <div class="phone-frame">
+                            <img src="img/screenshots/carousel.jpg" width="800" height="1734" loading="lazy" alt="The home screen in demo mode: a carousel of guitar cards with Ember, an Orrowind Flare Q24, in the middle, the search field above it, and PREV and NEXT below.">
+                        </div>
+                        <figcaption>Home</figcaption>
+                    </figure>
                 </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Does it work offline?</span>
-                        <span>+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Absolutely! Guitar Catalogue stores all your data locally on your device using SQLite. You don't need an internet connection to access or update your guitar collection.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Can I import my existing guitar data?</span>
-                        <span>+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Yes! Guitar Catalogue supports importing from various formats. We're currently working on import tools for CSV, JSON, and other popular formats. Stay tuned for more import options.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>What platforms are supported?</span>
-                        <span>+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Guitar Catalogue is being developed for iOS and Android first, with macOS and Windows support coming soon. The app is built with Flutter and C++, ensuring great performance across all platforms.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>How do I back up my data?</span>
-                        <span>+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Your data is stored locally, but we're working on cloud sync functionality for future releases. In the meantime, you can back up your SQLite database file manually.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Download Section -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Download Guitar Catalogue</h2>
-                <p class="section-subtitle">Get started with managing your collection</p>
-            </div>
-            <div class="download-grid">
-                <div class="download-card">
-                    <div class="download-icon">🍎</div>
-                    <h3 class="download-platform">iOS</h3>
-                    <p>Coming soon to the App Store</p>
-                    <a href="#" class="download-button">Notify Me</a>
+                <div class="feature feature-reverse">
+                    <div class="feature-text">
+                        <p class="eyebrow">One guitar</p>
+                        <h3>Strings, tuning, and every detail</h3>
+                        <p>Open a guitar to see the strings that are on it and its tuning, string by string. Below them come brand, model, year, the date you got it, color, scale length, and serial number, then the specifications, from body and neck to pickups and frets, and your notes.</p>
+                        <ul class="checks">
+                            <li>14 common tunings, from Standard and Drop D to DADGAD, baritone, 7-string, and bass, and tunings of your own with up to 12 strings.</li>
+                            <li>Scale length in millimeters or inches: type one, and the app fills in the other.</li>
+                            <li>Anything else, like the case or who made the pickups, goes into <em>More details</em>.</li>
+                            <li>Swipe sideways to go from one guitar to the next.</li>
+                        </ul>
+                    </div>
+                    <figure class="phone">
+                        <div class="phone-frame">
+                            <img src="img/screenshots/detailview.jpg" width="800" height="1734" loading="lazy" alt="A guitar's page: a photo of the 7-string guitar Seven, its installed strings, Humbird Doggo Seven 9-52, and its tuning, B E A D G B E, Standard (7-string).">
+                        </div>
+                        <figcaption>A guitar</figcaption>
+                    </figure>
                 </div>
-                <div class="download-card">
-                    <div class="download-icon">🤖</div>
-                    <h3 class="download-platform">Android</h3>
-                    <p>Coming soon to Google Play</p>
-                    <a href="#" class="download-button">Notify Me</a>
-                </div>
-                <div class="download-card">
-                    <div class="download-icon">💻</div>
-                    <h3 class="download-platform">macOS</h3>
-                    <p>In development</p>
-                    <a href="#" class="download-button">Join Beta</a>
-                </div>
-                <div class="download-card">
-                    <div class="download-icon">🪟</div>
-                    <h3 class="download-platform">Windows</h3>
-                    <p>In development</p>
-                    <a href="#" class="download-button">Join Beta</a>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
+                <div class="feature">
+                    <div class="feature-text">
+                        <p class="eyebrow">String sets</p>
+                        <h3>Your strings, with a photo of the pack</h3>
+                        <p>Enter each set you use once: brand, model, material, and gauges, written the way guitarists write them, .010 or just 10. Add a photo of the pack, and from then on, pick the set from your list.</p>
+                        <ul class="checks">
+                            <li>Put new strings on a guitar in a few taps. It remembers the set and the day.</li>
+                            <li>The string history lists every set a guitar has had and how many days each stayed on. <span class="chip chip-premium">Premium</span></li>
+                            <li>Floating tremolo? Knowing which gauges are on it spares you a new setup at the next restring.</li>
+                        </ul>
+                    </div>
+                    <figure class="phone">
+                        <div class="phone-frame">
+                            <img src="img/screenshots/stringsets.jpg" width="800" height="1734" loading="lazy" alt="The string sets in demo mode: the user's own sets, each with a photo of its pack, its brand and model, its material, and its gauges.">
+                        </div>
+                        <figcaption>String sets</figcaption>
+                    </figure>
+                </div>
+
+                <div class="callout">
+                    <h3>Try it with the demo</h3>
+                    <p>Turn on <em>Demo mode</em> in Settings, and the app fills up with sample guitars and string sets, with every premium feature on. Your own guitars stay as they are, and the app always starts with them.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="files" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Import and export</p>
+                    <h2>Your guitars, in files you can keep</h2>
+                    <p>Settings has an <em>Import and export</em> section for two kinds of files. Exports open the share sheet, so you can save a file, mail it, or send it to another device.</p>
+                </div>
+
+                <div class="cards">
+                    <article class="card">
+                        <div class="card-head">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/></svg>
+                            <h3 class="file-name">Guitars.csv</h3>
+                            <span class="chip">Free</span>
+                        </div>
+                        <p>A spreadsheet of all your guitars, one row each: for your insurer, a spreadsheet app, or another app.</p>
+                        <ul class="checks">
+                            <li>Coming from another guitar app? The import reads the CSV export of a widely used guitar collection app, and spreadsheets with its columns.</li>
+                            <li>Nothing gets lost: a column the app has no field for is kept as one of the guitar's details.</li>
+                            <li>Prices with a currency sign, weights in pounds, scale lengths in inches, and decimal commas are all understood.</li>
+                            <li>A preview shows what will be added or updated before anything is stored.</li>
+                        </ul>
+                        <p class="card-note">Photos and earlier string changes don't fit in a spreadsheet. The collection file has them.</p>
+                    </article>
+
+                    <article class="card card-premium">
+                        <div class="card-head">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4.5" rx="1"/><path d="M4.5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-10M10 12.5h4"/></svg>
+                            <h3 class="file-name">collection.myguitars</h3>
+                            <span class="chip chip-premium">Premium</span>
+                        </div>
+                        <p>Everything in one file: your guitars with their photos, tunings, string sets, and string histories. For a new phone, or as a backup.</p>
+                        <ul class="checks">
+                            <li>Importing a collection replaces the guitars on the phone, after asking you, with the number of guitars on both sides.</li>
+                            <li>The file is checked before anything changes, so a damaged one changes nothing.</li>
+                            </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="premium" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Free and premium</p>
+                    <h2>Free, with one optional purchase</h2>
+                    <p>My Guitars is free. Premium supports its development and unlocks a few more things: one purchase, no subscription.</p>
+                </div>
+
+                <div class="cards plans">
+                    <article class="card plan">
+                        <h3>Free</h3>
+                        <p class="plan-line">For everyone</p>
+                        <ul class="checks">
+                            <li>Up to 5 guitars</li>
+                            <li>Photos, tunings, details, and statistics</li>
+                            <li>Your string sets, and the strings on each guitar</li>
+                            <li>CSV export and import</li>
+                            <li>The demo mode</li>
+                        </ul>
+                    </article>
+
+                    <article class="card card-premium plan">
+                        <h3>Premium</h3>
+                        <p class="plan-line">One purchase, kept for good</p>
+                        <ul class="checks">
+                            <li>More than 5 guitars</li>
+                            <li>The string history of every guitar</li>
+                            <li>Export/Import your whole collection, with photos</li>
+                            <li>On every device with the same Apple ID or Google account</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <p class="section-foot">Nothing is ever taken away: without premium, the guitars beyond the first five and the earlier string changes are kept, just not shown, and they're back as soon as premium is on.</p>
+            </div>
+        </section>
+
+        <section id="questions" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Questions</p>
+                    <h2>Questions and answers</h2>
+                </div>
+
+                <div class="faq">
+                    <details>
+                        <summary>Do I need an account or an internet connection?</summary>
+                        <p>No. Your guitars stay on your phone: no account, no server, no ads. The app only asks the App Store or Google Play whether you bought premium.</p>
+                    </details>
+                    <details>
+                        <summary>Which instruments does it handle?</summary>
+                        <p>Electric guitars, basses, and acoustics. The common tunings cover 4- to 7-string instruments, and a tuning of your own can have up to 12 strings.</p>
+                    </details>
+                    <details>
+                        <summary>Does it come with a list of string sets?</summary>
+                        <p>Not yet. You enter each set you use once, with a photo of the pack if you like, and pick it from your list after that.</p>
+                    </details>
+                    <details>
+                        <summary>How do I move to a new phone?</summary>
+                        <p>Export your collection, and import it on the new phone: photos and string histories come along. Without premium, a CSV moves your guitars and their current strings, without the photos. Premium comes along with your Apple ID or Google account: tap <em>Restore purchases</em> on the Premium page.</p>
+                    </details>
+                    <details>
+                        <summary>When can I get it?</summary>
+                        <p>It isn't in the App Store or on Google Play yet. It's made for iPhone and Android first; Mac and Windows may follow. Expected timeline: Q1 2027, mostly due to paperwork.</p>
+                    </details>
+                    <details>
+                        <summary>Who makes it?</summary>
+                        <p>One engineer and Claude: I'm a senior software engineer with experience in music software. I design the spec first, and Claude writes the code.</p> <!-- The specs, the code, and their history are <a href="https://github.com/fluffacadabra/myguitars">on GitHub</a>. -->
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" class="section section-compact">
+            <div class="container">
+                <div class="callout stats">
+                    <h2 class="eyebrow">Latest stats</h2>
+                    <p>Over the last 37 days, Claude Opus 5.5 in Claude Code spent 19 hours on My Guitars, adding 42,780 lines and removing 2,765. That came to about $764 at API prices. Almost all of the tokens are cache reads: at every step, the model re-reads the specs and code it already knows.</p>
+                    <p class="meter"><code>claude-opus-5-5: 3.0m input, 6.6m output, 1.7b cache read, 46.1m cache write ($764.13)</code></p>
+                    <p class="stats-date">As of December 8, 2026</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <footer class="footer">
         <div class="container">
-            <p class="footer-text">© 2026 Guitar Catalogue. Built with Flutter and C++. All guitar images used with permission or from free sources.</p>
+            <!--<p><span class="footer-name">My Guitars</span> · <a href="https://github.com/fluffacadabra/myguitars">Source on GitHub</a> · © 2026 My Guitars</p>-->
+            <p>The screenshots show the app's demo content, whose brands are made up. The banner is AI-generated.</p>
         </div>
     </footer>
-
-    <script>
-        function toggleFaq(element) {
-            const faqItem = element.parentElement;
-            const isActive = faqItem.classList.contains('active');
-            
-            // Close all FAQ items
-            document.querySelectorAll('.faq-item').forEach(item => {
-                item.classList.remove('active');
-                item.querySelector('.faq-question span:last-child').textContent = '+ ';
-            });
-            
-            // Toggle current item
-            if (!isActive) {
-                faqItem.classList.add('active');
-                element.querySelector('span:last-child').textContent = '- ';
-            }
-        }
-    </script>
 </body>
 </html>
